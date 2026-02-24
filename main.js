@@ -17,11 +17,8 @@ async function loadDashboard() {
 
     try {
         const athletes = await getAthletes();
-
         const formattedAthletes = athletes.map(athlete => {
-
             let level;
-
             if (athlete.points > 50) {
                 level = "Elite";
             } else {
@@ -48,12 +45,19 @@ async function loadDashboard() {
                 card.classList.add("active");
             }
 
-  
+            card.innerHTML = `
+                <h3>${athlete.user}</h3>
+                <p>Puntos: ${athlete.points}</p>
+                <p>Nivel: ${athlete.level}</p>
+                <p>Estado: <span class="status-text">${athlete.status}</span></p>
+                <br>
+                <button class="activate-button">Activar</button>
+            `;
 
-            const btn = card.querySelector(".activate-btn");
+            const button = card.querySelector(".activate-button");
             const statusText = card.querySelector(".status-text");
 
-            btn.addEventListener("click", () => {
+            button.addEventListener("click", () => {
                 athlete.status = "active";
 
                 card.classList.add("active");
