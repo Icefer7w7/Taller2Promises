@@ -4,10 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Repaso HTML</title>
+    <title>Gym Dashboard</title>
+
+    <style>
+
+        h1 {
+            text-align: center;
+        }
+
+        #athletes-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .athlete-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+        }
+
+        .athlete-card.active {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+
+    </style>
 </head>
 
 <body>
+
+    <h1> Gym Dashboard</h1>
+
     <div id="athletes-container"></div>
     <script src="main.js"></script>
 
